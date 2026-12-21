@@ -7,7 +7,17 @@
 @media(min-width:651px){.hero{padding:22px 38px;min-height:205px}.hero h1{font-size:clamp(32px,4.2vw,51px);margin:7px 0 9px}.hero p{margin-bottom:13px}.hero-art{transform:translateY(-50%) scale(.88);transform-origin:right center}.promo{padding:9px 16px}.catalog{margin-top:18px}.header-inner{padding-top:12px;padding-bottom:10px}.navbtn{padding-top:10px;padding-bottom:10px}}.stepper input{width:52px;text-align:center;border:1px solid #cad8d6;border-radius:6px;padding:4px 1px;font-size:14px;appearance:textfield;-moz-appearance:textfield}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{appearance:none;margin:0}.drawer-footer .hero-button:disabled{opacity:.6}
 .photo img{background:#eff3ee;padding:5px;border-radius:9px}.photo-note{flex-wrap:wrap}.photo-note a{color:#168254;text-decoration:underline}.photo img[hidden]{display:none!important}
 
-.admin-panel{margin-top:30px;border:1px solid #dce5e3;border-radius:12px;padding:16px;background:#fff}.admin-panel summary{font-weight:750;cursor:pointer}.admin-panel .fields{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.admin-panel input,.admin-panel select{border:1px solid #cddcda;border-radius:8px;padding:9px}.admin-panel button{padding:9px 12px;border-radius:8px;background:#166a43;color:white}.admin-panel button:hover{background:#0b5432}.admin-panel #adminMsg{color:#166a43}.image-source{font-size:12px;color:#74818a}</style>
+.admin-panel{margin-top:30px;border:1px solid #dce5e3;border-radius:12px;padding:16px;background:#fff}.admin-panel summary{font-weight:750;cursor:pointer}.admin-panel .fields{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.admin-panel input,.admin-panel select{border:1px solid #cddcda;border-radius:8px;padding:9px}.admin-panel button{padding:9px 12px;border-radius:8px;background:#166a43;color:white}.admin-panel button:hover{background:#0b5432}.admin-panel #adminMsg{color:#166a43}.image-source{font-size:12px;color:#74818a}
+.shipping-panel{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#f7faf8;flex-shrink:0;max-height:33vh;overflow-y:auto}
+.shipping-panel h3{margin:0 0 7px;font-size:15px}.shipping-panel label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+.shipping-input{display:flex;gap:7px}.shipping-input input{width:100%;min-width:0;border:1px solid #cbd8d4;border-radius:8px;padding:7px 9px;background:white}
+.shipping-input button{background:var(--blue);color:white;padding:7px 11px;font-weight:700;font-size:13px;border-radius:8px;white-space:nowrap}
+.shipping-input button:disabled{opacity:.6}.ship-pickup,.shipping-option{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 9px;margin-top:6px;font-size:13px;color:var(--navy)}
+.ship-pickup[aria-pressed=true],.shipping-option[aria-pressed=true]{border:2px solid var(--green);background:#e8f9ec;padding:7px 8px}
+.shipping-option small{display:block;font-size:11px;color:var(--muted)}.shipping-option b{white-space:nowrap;color:#147944}
+#shipStatus{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.25}.ship-subtotal{font-size:12px;color:var(--muted)}.cart-lines{min-height:65px}
+@media(max-height:650px){.drawer{padding:12px;overflow:auto}.shipping-panel{max-height:180px}.drawer-footer{gap:5px}.drawer-footer small{font-size:11px}}
+</style>
 <!-- Catálogo de preços e disponibilidade: fonte única abaixo, no script const base. -->
 </head>
 <body>
@@ -59,7 +69,7 @@
 <aside class="drawer" id="cartDrawer" aria-label="Meu pedido" aria-hidden="true">
 <div class="drawer-head"><div><h2>Meu pedido</h2><span id="units">0 unidades</span></div><button class="close" id="cartClose" aria-label="Fechar pedido">×</button></div>
 <div id="cartPromo" class="cart-promo" hidden></div><div id="cartLines" class="cart-lines"></div>
-<div class="drawer-footer"><div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div><button id="checkout" class="hero-button" disabled>Enviar pedido pelo WhatsApp</button><button id="copyOrder" class="clear" disabled>Copiar resumo do pedido</button><button id="clearOrder" class="clear">Limpar pedido</button><small id="checkoutNote">Envie seu pedido para confirmar disponibilidade e pagamento.</small></div>
+<section class="shipping-panel" id="shippingPanel" hidden><h3>Entrega e frete</h3><button type="button" id="shipPickup" class="ship-pickup" aria-pressed="false"><span>Retirada em Cascavel</span><b>Grátis</b></button><label for="shipCep" style="margin-top:8px">CEP de entrega</label><div class="shipping-input"><input id="shipCep" autocomplete="postal-code" maxlength="9" inputmode="numeric" placeholder="00000-000"><button type="button" id="shipCalc">Calcular</button></div><div id="shippingOptions"></div><p id="shipStatus" role="status" aria-live="polite"></p></section><div class="drawer-footer"><span id="shipSubtotal" class="ship-subtotal" hidden></span><div class="total"><span id="totalLabel">Total das figurinhas</span><strong id="total">R$ 0,00</strong></div><button id="checkout" class="hero-button" disabled>Enviar pedido pelo WhatsApp</button><button id="copyOrder" class="clear" disabled>Copiar resumo do pedido</button><button id="clearOrder" class="clear">Limpar pedido</button><small id="checkoutNote">Envie seu pedido para confirmar disponibilidade e pagamento.</small></div>
 </aside>
 <div id="toast" class="toast" role="status"></div>
 <footer><strong>Figurinhas Aline Draghetti</strong><span>Cascavel · Paraná</span><small>Figurinhas disponíveis mediante confirmação. <span class="image-source">Imagens de referência: RF Figurinhas e Cards.</span></small></footer>
@@ -116,7 +126,57 @@ function render(){
 function card(x){const legend=x.kind==='legend',status=legend&&x.sold===null?'Estoque a definir':x.sold?'Esgotada':'Disponível',sub=legend?x.variant:x.kind==='badge'?'Escudo':x.kind==='team'?'Foto da seleção':x.country,qty=basket[x.code]||0,url=window.IMAGE_REFERENCES?.[x.code]?.url;
  return '<article class="product '+(legend?'variant-'+x.v:'')+'"><div class="photo"><div class="photo-placeholder"><span class="flag">'+safe(x.flag)+'</span><b>'+safe(legend?'LEGEND':x.code)+'</b><small>'+safe(legend?x.variant:x.country)+'</small><span class="pending">Foto pendente</span></div>'+(url?'<img loading="lazy" decoding="async" src="'+safe(url)+'" alt="Foto da figurinha '+safe(x.code)+'">':'')+'</div><div class="status '+(legend&&x.sold===null?'pending-stock':x.sold?'sold':'')+'">'+status+'</div><div class="code">'+safe(x.code)+'</div><h3>'+safe(x.name)+'</h3><div class="sub">'+safe(sub)+'</div><div class="price '+(legend&&x.price===0?'zero':'')+'">'+money(x.price)+'</div><button class="add" data-add="'+safe(x.code)+'" '+(!canBuy(x)?'disabled':'')+'>'+(legend&&x.price===0?'Preço a definir':x.sold?'Esgotada':!canBuy(x)?'Estoque a definir':'+ Adicionar'+(qty?' <span class="qty">'+qty+'</span>':''))+'</button></article>';
 }
-function drawCart(){const q=quote();$('cartBadge').textContent=q.count;$('units').textContent=q.count+' '+(q.count===1?'unidade':'unidades');$('total').textContent=money(q.total);$('cartPromo').hidden=!q.eligible;$('cartPromo').textContent=q.eligible+' unidades elegíveis · '+money(q.tier)+' cada na campanha';$('cartLines').innerHTML=q.lines.length?q.lines.map(({x,n,p})=>'<div class="cart-line"><div class="info"><h4>'+safe(x.code)+' · '+safe(x.name)+'</h4><small>'+money(p)+' / un.</small></div><div class="stepper"><button data-step="'+x.code+'" data-delta="-1" aria-label="Remover uma '+x.code+'">−</button><input type="number" min="1" max="99999" value="'+n+'" data-quantity="'+x.code+'" aria-label="Quantidade de '+x.code+'"><button data-step="'+x.code+'" data-delta="1" aria-label="Adicionar uma '+x.code+'">+</button></div><strong>'+money(p*n)+'</strong></div>').join(''):'<div class="empty">Seu pedido está vazio.</div>';$('checkout').disabled=!q.count||adminMode;$('copyOrder').disabled=!q.count;$('clearOrder').disabled=!q.count;}
+function drawCart(){const q=quote();$('cartBadge').textContent=q.count;$('units').textContent=q.count+' '+(q.count===1?'unidade':'unidades');$('total').textContent=money(q.total);$('cartPromo').hidden=!q.eligible;$('cartPromo').textContent=q.eligible+' unidades elegíveis · '+money(q.tier)+' cada na campanha';$('cartLines').innerHTML=q.lines.length?q.lines.map(({x,n,p})=>'<div class="cart-line"><div class="info"><h4>'+safe(x.code)+' · '+safe(x.name)+'</h4><small>'+money(p)+' / un.</small></div><div class="stepper"><button data-step="'+x.code+'" data-delta="-1" aria-label="Remover uma '+x.code+'">−</button><input type="number" min="1" max="99999" value="'+n+'" data-quantity="'+x.code+'" aria-label="Quantidade de '+x.code+'"><button data-step="'+x.code+'" data-delta="1" aria-label="Adicionar uma '+x.code+'">+</button></div><strong>'+money(p*n)+'</strong></div>').join(''):'<div class="empty">Seu pedido está vazio.</div>';$('checkout').disabled=!q.count||adminMode;$('copyOrder').disabled=!q.count;$('clearOrder').disabled=!q.count;syncShipping(q);}
+// The storefront sends only destination CEP and quantity, never the SuperFrete token.
+const shippingEndpoint='https://figurinhas-aline-frete.onrender.com/quote';
+const standardUnits=400;
+let ship={mode:'pending',cep:'',count:0,options:[],selected:null,loading:false,message:'',request:0,expires:0};
+function cepDigits(){return $('shipCep').value.replace(/\D/g,'').slice(0,8);}
+function selectedShipping(q=quote()){return ship.mode==='quoted'&&ship.selected&&ship.count===q.count&&ship.cep===cepDigits()&&Date.now()<ship.expires?ship.selected:null;}
+function shippingEstimate(q=quote()){
+ if(ship.mode==='pickup')return {label:'Retirada em Cascavel',cents:0};
+ const s=selectedShipping(q);return s?{label:s.company===s.name?s.name:s.company+' · '+s.name,cents:s.priceCents,cep:ship.cep,days:s.daysMin===s.daysMax?s.daysMax+' dias úteis':s.daysMin+'–'+s.daysMax+' dias úteis'}:null;
+}
+function syncShipping(q=quote()){
+ const area=$('shippingPanel');area.hidden=!q.count||adminMode;
+ const needsReset=(ship.count&&ship.count!==q.count)||(ship.cep&&ship.cep!==cepDigits())||(ship.expires&&Date.now()>=ship.expires);
+ if(needsReset&&ship.mode!=='pickup'){ship={mode:'pending',cep:'',count:0,options:[],selected:null,loading:false,message:'O pedido mudou. Calcule o frete novamente.',request:ship.request+1,expires:0};}
+ if(!q.count&&ship.mode==='pickup')ship.mode='pending';
+ $('shippingOptions').innerHTML=ship.options.map(s=>'<button type="button" class="shipping-option" data-shipping="'+safe(s.id)+'" aria-pressed="'+String(ship.selected?.id===s.id)+'"><span><strong>'+safe(s.company===s.name?s.name:s.company+' · '+s.name)+'</strong><small>'+safe(s.daysMin===s.daysMax?s.daysMax+' dias úteis':s.daysMin+'–'+s.daysMax+' dias úteis')+'</small></span><b>'+money(s.priceCents)+'</b></button>').join('');
+ $('shipPickup').setAttribute('aria-pressed',String(ship.mode==='pickup'));
+ $('shipCalc').disabled=!q.count||ship.loading;
+ $('shipCalc').textContent=ship.loading?'Consultando…':'Calcular';
+ $('shipStatus').textContent=ship.message||(q.count>standardUnits?'Acima de 400 figurinhas: confirme o frete pelo WhatsApp.':'');
+ const selected=shippingEstimate(q);
+ $('shipSubtotal').hidden=!q.count||adminMode;
+ $('shipSubtotal').textContent='Figurinhas: '+money(q.total)+(selected?' · Frete: '+money(selected.cents):' · Frete a confirmar');
+ $('totalLabel').textContent=selected?'Total estimado':'Total das figurinhas';
+ $('total').textContent=money(q.total+(selected?.cents||0));
+}
+async function requestShipping(){
+ const q=quote(),cep=cepDigits(),id=ship.request+1;
+ ship={mode:'pending',cep,count:q.count,options:[],selected:null,loading:false,message:'',request:id,expires:0};
+ if(!q.count)return syncShipping(q);
+ if(q.count>standardUnits){ship.message='Esse pedido precisa de uma embalagem maior. Confirme o frete pelo WhatsApp.';return syncShipping(q);}
+ if(!/^\d{8}$/.test(cep)){ship.message='Informe um CEP com 8 números.';return syncShipping(q);}
+ ship.loading=true;ship.message='Consultando a SuperFrete. A primeira consulta pode levar alguns segundos.';syncShipping(q);
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),85000);
+ try{
+   const res=await fetch(shippingEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cep,units:q.count}),signal:controller.signal});
+   const data=await res.json();
+   if(ship.request!==id)return;
+   if(!res.ok||!Array.isArray(data.quotes)||!data.quotes.length){ship.message=data.error||'Nenhuma opção encontrada. Confirme o frete pelo WhatsApp.';return;}
+   ship.options=data.quotes.filter(s=>typeof s.id==='string'&&Number.isSafeInteger(s.priceCents)&&s.priceCents>0&&Number.isInteger(s.daysMin)&&Number.isInteger(s.daysMax)&&s.daysMax>=s.daysMin);
+   ship.expires=Date.now()+15*60*1000;
+   ship.message=ship.options.length?'Selecione uma opção. Valor e prazo estimados; confirmaremos no WhatsApp.':'Não encontramos opções. Confirme pelo WhatsApp.';
+ }catch{if(ship.request===id)ship.message='Não foi possível consultar o frete agora. Tente novamente ou confirme pelo WhatsApp.';}
+ finally{clearTimeout(timeout);if(ship.request===id){ship.loading=false;syncShipping();}}
+}
+$('shipCep').addEventListener('input',()=>{const digits=cepDigits();$('shipCep').value=digits.length>5?digits.slice(0,5)+'-'+digits.slice(5):digits;ship={mode:'pending',cep:'',count:0,options:[],selected:null,loading:false,message:'',request:ship.request+1,expires:0};syncShipping();});
+$('shipCalc').onclick=requestShipping;
+$('shipPickup').onclick=()=>{ship={mode:'pickup',cep:'',count:0,options:[],selected:null,loading:false,message:'Retirada gratuita em Cascavel. Combine o local e horário pelo WhatsApp.',request:ship.request+1,expires:0};syncShipping();};
+$('shippingOptions').addEventListener('click',e=>{const b=e.target.closest('[data-shipping]');if(!b)return;const s=ship.options.find(x=>x.id===b.dataset.shipping);if(s&&ship.count===quote().count&&ship.cep===cepDigits()&&Date.now()<ship.expires){ship.mode='quoted';ship.selected=s;syncShipping();}});
+
 function drawer(open){$('overlay').hidden=!open;$('cartDrawer').classList.toggle('open',open);$('cartDrawer').setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';if(open)$('cartClose').focus();else $('cartOpen').focus();}
 $('teamList').innerHTML=countries.map(x=>'<button class="team-button" data-team="'+x.code+'">'+safe(x.flag)+' <span>'+safe(x.name)+'</span></button>').join('');
 document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
@@ -129,7 +189,8 @@ $('cartLines').addEventListener('click',e=>{const b=e.target.closest('[data-step
 $('cartLines').addEventListener('change',e=>{if(e.target.matches('[data-quantity]')){const code=e.target.dataset.quantity,n=Math.min(99999,Math.max(1,Math.round(Number(e.target.value)||1)));change(code,n-(basket[code]||0))}});
 $('cartOpen').onclick=()=>drawer(true);$('cartClose').onclick=()=>drawer(false);$('overlay').onclick=()=>drawer(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cartDrawer').classList.contains('open'))drawer(false)});
 $('clearOrder').onclick=()=>{if(confirm('Limpar todas as figurinhas do pedido?')){basket={};persist();render()}};
-function orderText(q=quote()){return ['Olá! Gostaria de fazer este pedido:',...(q.eligible?['Campanha Esvaziando o Saco do Papai Noel: '+q.eligible+' unidades selecionadas a '+money(q.tier)+' cada.']:[]),...q.lines.map(({x,n,p})=>x.code+' | '+n+' un. | '+money(p)+' | '+money(n*p)),'Total: '+money(q.total)].join('\n');}
+function shippingOrderLines(q){const selected=shippingEstimate(q);if(!selected)return ['Frete: a confirmar'+(cepDigits().length===8?' · CEP '+cepDigits():''),'Total figurinhas: '+money(q.total)];return ['Entrega: '+selected.label+(selected.cep?' · CEP '+selected.cep:''),...(selected.days?['Prazo estimado: '+selected.days]:[]),'Frete: '+money(selected.cents),'Total estimado: '+money(q.total+selected.cents)];}
+function orderText(q=quote()){return ['Olá! Gostaria de fazer este pedido:',...(q.eligible?['Campanha Esvaziando o Saco do Papai Noel: '+q.eligible+' unidades selecionadas a '+money(q.tier)+' cada.']:[]),...q.lines.map(({x,n,p})=>x.code+' | '+n+' un. | '+money(p)+' | '+money(n*p)),'Subtotal figurinhas: '+money(q.total),...shippingOrderLines(q)].join('\n');}
 $('checkout').onclick=()=>{const q=quote();if(adminMode||!q.count)return;window.open('https://wa.me/5545999918565?text='+encodeURIComponent(orderText(q)),'_blank','noopener,noreferrer')};
 $('copyOrder').onclick=async()=>{const order=orderText();try{await navigator.clipboard.writeText(order);showToast('Resumo copiado. Nenhum pedido enviado.')}catch{const temp=document.createElement('textarea');temp.value=order;document.body.append(temp);temp.select();document.execCommand('copy');temp.remove();showToast('Resumo copiado.')}};
 $('adminPanel').hidden=!adminMode;
