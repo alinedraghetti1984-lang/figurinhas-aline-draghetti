@@ -42,7 +42,7 @@
 <div class="hero-art" aria-hidden="true"><div class="hero-pitch"></div><div class="float-card fc1"><span>🇧🇷</span><b>BRA</b><small>BRASIL</small></div><div class="float-card fc2"><span>🇦🇷</span><b>ARG</b><small>ARGENTINA</small></div><div class="float-card fc3"><span>⚽</span><b>2026</b><small>COLEÇÃO</small></div></div>
 </section>
 <section class="promo" id="promoBanner" hidden>
-<div class="promo-head"><span>🎅</span><div><strong>Esvaziando o Saco do Papai Noel</strong><small>20 a 26 de dezembro · Apenas figurinhas de R$ 0,45 selecionadas</small></div></div>
+<div class="promo-head"><span>🎅</span><div><strong>Esvaziando o Saco do Papai Noel</strong><small>20 de dezembro a 5 de janeiro de 2027 · Apenas figurinhas de R$ 0,45 selecionadas</small></div></div>
 <div class="tiers"><div><b>R$ 0,45</b><small>Até 150 un.</small></div><div><b>R$ 0,35</b><small>151 a 300 un.</small></div><div><b>R$ 0,30</b><small>301 a 400 un.</small></div><div><b>R$ 0,25</b><small>401+ un.</small></div></div>
 </section>
 <div class="catalog" id="catalog">
@@ -97,7 +97,7 @@ const sortedLegends=[...legends].sort((a,b)=>variants.indexOf(a.v)-variants.inde
 const discountable=new Set(rows.filter(x=>x.price===45&&!x.sold).map(x=>x.code));
 const eligibleSticker=x=>discountable.has(x.code)&&x.price===45&&!x.sold;
 const canBuy=x=>!!x&&!x.sold&&(x.kind!=='legend'||(x.sold===false&&x.price>0));
-const promoStart=Date.parse('2026-12-20T00:00:00-03:00'),promoEnd=Date.parse('2026-12-27T00:00:00-03:00');
+const promoStart=Date.parse('2026-12-20T00:00:00-03:00'),promoEnd=Date.parse('2027-01-06T00:00:00-03:00');
 function promoActive(t=Date.now()){return t>=promoStart&&t<promoEnd}
 let view='all',team='',limit=60,basket={},toastTimeout;
 try{const saved=JSON.parse(localStorage.getItem('alineShopBasketV2')||'{}');for(const [code,n] of Object.entries(saved)){const x=byCode.get(code);if(canBuy(x)&&Number.isSafeInteger(n)&&n>0)basket[code]=n;}}catch{}
