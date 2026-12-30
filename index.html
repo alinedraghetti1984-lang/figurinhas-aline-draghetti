@@ -176,7 +176,7 @@ async function requestShipping(){
 $('shipCep').addEventListener('input',()=>{const digits=cepDigits();$('shipCep').value=digits.length>5?digits.slice(0,5)+'-'+digits.slice(5):digits;ship={mode:'pending',cep:'',count:0,options:[],selected:null,loading:false,message:'',request:ship.request+1,expires:0};syncShipping();});
 $('shipCalc').onclick=requestShipping;
 $('shipPickup').onclick=()=>{ship={mode:'pickup',cep:'',count:0,options:[],selected:null,loading:false,message:'Retirada gratuita em Cascavel. Combine o local e horário pelo WhatsApp.',request:ship.request+1,expires:0};syncShipping();};
-$('shippingOptions').addEventListener('click',e=>{const b=e.target.closest('[data-shipping]');if(!b)return;const s=ship.options.find(x=>x.id===b.dataset.shipping);if(s&&ship.count===quote().count&&ship.cep===cepDigits()&&Date.now()<ship.expires){ship.mode='quoted';ship.selected=s;syncShipping();}});
+$('shippingOptions').addEventListener('click',e=>{const b=e.target.closest('[data-shipping]');if(!b)return;const s=ship.options.find(x=>x.id===b.dataset.shipping);if(s&&ship.count===quote().shipCount&&ship.cep===cepDigits()&&Date.now()<ship.expires){ship.mode='quoted';ship.selected=s;syncShipping();}});
 
 function drawer(open){$('overlay').hidden=!open;$('cartDrawer').classList.toggle('open',open);$('cartDrawer').setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';if(open)$('cartClose').focus();else $('cartOpen').focus();}
 $('teamList').innerHTML=countries.map(x=>'<button class="team-button" data-team="'+x.code+'">'+safe(x.flag)+' <span>'+safe(x.name)+'</span></button>').join('');
